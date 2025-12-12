@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Statistics</title>
+    <style>
+        /* --- Global Styles --- */
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            padding: 20px; 
+            background-color: #0d0d0d; 
+            color: #00ff41; 
+            margin: 0;
+        }
+
+        h1, h2 { 
+            border-bottom: 2px solid #00ff41; 
+            padding-bottom: 10px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Status Box --- */
+        .status-box {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        .status-box ul { list-style: none; padding: 0; }
+        .status-box li { margin-bottom: 5px; }
+
+        /* --- Responsive Table Container --- */
+        .table-container {
+            width: 100%;
+            overflow-x: auto; /* Allows horizontal scrolling on mobile */
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            min-width: 600px; /* Prevents text wrapping on small screens */
+            background: #111; 
+        }
+
+        th, td { 
+            border: 1px solid #333; 
+            padding: 12px; 
+            text-align: left; 
+            vertical-align: top;
+        }
+
+        th { 
+            background-color: #003300; 
+            color: #fff; 
+            font-weight: bold;
+        }
+
+        /* Zebra striping */
+        tr:nth-child(even) { background-color: #1a1a1a; }
+        tr:hover { background-color: #222; cursor: default; }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            h1 { font-size: 1.5em; }
+            h2 { font-size: 1.2em; }
+            
+            td:nth-child(1), td:nth-child(2) {
+                white-space: nowrap; /* Keep Time and IP on one line */
+            }
+            
+            td:nth-child(3) {
+                font-size: 0.85em;
+                color: #aaa;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Traffic Control Center</h1>
+    
+    <div class="status-box">
+        <h2>🛡️ DoS Protection Status</h2>
+        <p style="color: #aaa; font-size: 0.9em;">(Limit: 50 requests / 60s)</p>
+        <ul>
+            {% if dos_status %}
+                {% for ip, count in dos_status.items() %}
+                    <li>🔴 IP: <span style="color: white;">{{ ip }}</span> - Count: {{ count }}</li>
+                {% endfor %}
+            {% else %}
+                <li>✅ System Normal (No high traffic detected)</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <h2>🕵️ Recent Visitor Logs</h2>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th width="150">Time</th>
+                    <th width="140">IP Address</th>
+                    <th>User Agent (Browser)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in visits %}
+                <tr>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p style="text-align: center; margin-top: 30px; color: #555;">
+        System Safe | Monitored by Python Flask
+    </p>
+</body>
+</html>
